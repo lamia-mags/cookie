@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cookie Demo</title>
+</head>
+<body>
+
+<h2>Cookie Demo</h2>
+<p id="cookieDisplay"></p>
+
+<script>
+// 1. Set cookies
+
+// Username (no expiry)
+document.cookie = "Username=Lamia; path=/";
+
+// Background (expires in 2 days using max-age)
+let twoDays = 2*24*60*60;
+document.cookie = "Background=Light; max-age=" + twoDays + "; path=/";
+
+// Lang (expires in 2 days using expires)
+let d = new Date();
+d.setTime(d.getTime() + (2*24*60*60*1000));
+let expiresDate = d.toUTCString();
+document.cookie = "Lang=English; expires=" + expiresDate + "; path=/";
+
+// 2. Display cookies
+let cookies = document.cookie.split(";");
+
+for (let i = 0; i < cookies.length; i++) {
+    cookies[i] = cookies[i].trim();
+}
+
+document.getElementById("cookieDisplay").innerHTML = cookies.join(" | ");
+</script>
+
+</body>
+</html>
+<!--
+Note:
+
+I added "path=/" in my cookies so they can be used anywhere 
+in the project. 
+
+Cookies may not appear if the file is opened directly from 
+the computer (file://). To see them properly, I used Live 
+Server in VS Code.
+-->
